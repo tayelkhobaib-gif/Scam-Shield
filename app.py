@@ -34,7 +34,7 @@ st.markdown("""
 }
 
 .stButton > button {
-    background-color: #17243A;
+    background-color:  #17243A;
     color: white;
     border: none;
     border-radius: 10px;
@@ -43,7 +43,7 @@ st.markdown("""
 }
 
 .stButton > button:hover {
-    background-color: #34465F;
+    background-color:#1D4ED8;
     color: white;
 }
 
