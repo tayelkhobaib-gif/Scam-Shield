@@ -106,8 +106,8 @@ st.markdown(
 #MainMenu, footer, header {{ visibility: hidden; }}
 
 .stApp {{
-    background: linear-gradient(180deg, #EEF2FA 0%, #F8FAFD 100%);
-    color: #17243A;
+    background: linear-gradient(180deg, #E3F3F0 0%, #F4F8FC 100%);
+    color: #0B2A4A;
 }}
 
 .block-container {{
@@ -123,7 +123,7 @@ st.markdown(
 }}
 
 .hero {{
-    background: #17243A;
+    background: linear-gradient(135deg, #0B2A4A 0%, #0F4C5C 100%);
     border-radius: 18px;
     padding: 30px 20px 26px 20px;
     text-align: center;
@@ -138,14 +138,14 @@ st.markdown(
     {"font-family: 'Noto Nastaliq Urdu', serif; line-height: 1.9;" if is_rtl else ""}
 }}
 .subtitle {{
-    color: #B8C4D6;
+    color: #BFE9E3;
     font-size: 17px;
     margin-top: 6px;
     {"font-family: 'Noto Nastaliq Urdu', serif; line-height: 2;" if is_rtl else ""}
 }}
 
 .intro-title {{
-    color: #17243A;
+    color: #0B2A4A;
     font-size: 24px;
     font-weight: 700;
     margin-bottom: 4px;
@@ -156,7 +156,7 @@ st.markdown(
 }}
 
 .section-title {{
-    color: #17243A;
+    color: #0B2A4A;
     font-size: 20px;
     font-weight: 700;
     margin: 6px 0;
@@ -167,35 +167,35 @@ st.markdown(
     border-radius: 10px;
     height: 48px;
     font-weight: 700;
-    border: 1px solid #17243A;
+    border: 1px solid #0B2A4A;
     transition: all 0.15s ease;
 }}
 .stButton > button[kind="primary"],
 .stButton > button[data-testid="stBaseButton-primary"] {{
-    background-color: #17243A;
+    background-color: #0B2A4A;
     color: #FFFFFF;
 }}
 .stButton > button[kind="primary"]:hover,
 .stButton > button[data-testid="stBaseButton-primary"]:hover {{
-    background-color: #1D4ED8;
-    border-color: #1D4ED8;
+    background-color: #0D9488;
+    border-color: #0D9488;
     color: #FFFFFF;
 }}
 .stButton > button[kind="secondary"],
 .stButton > button[data-testid="stBaseButton-secondary"] {{
     background-color: #FFFFFF;
-    color: #17243A;
+    color: #0B2A4A;
 }}
 .stButton > button[kind="secondary"]:hover,
 .stButton > button[data-testid="stBaseButton-secondary"]:hover {{
-    border-color: #1D4ED8;
-    color: #1D4ED8;
+    border-color: #0D9488;
+    color: #0D9488;
 }}
 
 /* Inputs */
 .stTextArea textarea {{
     background-color: #FFFFFF;
-    color: #17243A;
+    color: #0B2A4A;
     border: 1px solid #B8C4D6;
     border-radius: 12px;
     direction: {direction};
@@ -203,8 +203,8 @@ st.markdown(
     {"font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.2;" if is_rtl else ""}
 }}
 .stTextArea textarea:focus {{
-    border-color: #1D4ED8;
-    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    border-color: #0D9488;
+    box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.20);
 }}
 div[data-baseweb="select"] > div {{
     background-color: #FFFFFF;
@@ -216,21 +216,22 @@ div[data-baseweb="select"] > div {{
     background-color: #FFFFFF;
     padding: 22px;
     border-radius: 14px;
-    border: 1px solid #D8DFE9;
-    border-left: 6px solid #B8C4D6;
+    border: 1px solid #D3E4E8;
+    border-left: 6px solid #5EC4B8;
     box-shadow: 0 2px 10px rgba(23, 36, 58, 0.05);
     direction: {direction};
     text-align: {align};
     {"font-family: 'Noto Nastaliq Urdu', serif;" if is_rtl else ""}
 }}
-.result-card.pending {{ border-left-color: #1D4ED8; }}
-.result-card h3 {{ color: #17243A; margin: 0 0 6px 0; }}
+.result-card.pending {{ border-left-color: #0D9488; }}
+.result-card h3 {{ color: #0B2A4A; margin: 0 0 6px 0; }}
 .result-card p  {{ color: #52627A; margin: 0; {"line-height: 2;" if is_rtl else ""} }}
 
 /* Tip cards */
 .tip-card {{
     background: #FFFFFF;
-    border: 1px solid #D8DFE9;
+    border: 1px solid #D3E4E8;
+    border-top: 4px solid #0D9488;
     border-radius: 14px;
     padding: 16px;
     height: 100%;
@@ -239,7 +240,7 @@ div[data-baseweb="select"] > div {{
     {"font-family: 'Noto Nastaliq Urdu', serif;" if is_rtl else ""}
 }}
 .tip-icon  {{ font-size: 26px; }}
-.tip-title {{ color: #17243A; font-weight: 700; margin: 6px 0 4px 0; font-size: 15px; }}
+.tip-title {{ color: #0B2A4A; font-weight: 700; margin: 6px 0 4px 0; font-size: 15px; }}
 .tip-text  {{ color: #52627A; font-size: 13px; {"line-height: 2;" if is_rtl else ""} }}
 
 .privacy-note {{
@@ -395,4 +396,5 @@ st.markdown(
 
 
 
+  
 
