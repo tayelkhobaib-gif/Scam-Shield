@@ -113,7 +113,8 @@ st.markdown(
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
 
-#MainMenu, footer, header {{ visibility: hidden; }}
+#MainMenu, footer {{ visibility: hidden; }}
+header[data-testid="stHeader"] {{ background: transparent; }}
 
 /* ===== Page (forced light, so dark-mode browsers look the same) ===== */
 .stApp {{
@@ -468,15 +469,18 @@ st.markdown(
     f'<div class="footer">{t["footer"]}</div>',
     unsafe_allow_html=True,
 )
-      
+   
+
 
 
  
 
 
+  
 
 
 
+   
 
 
 
