@@ -6,6 +6,15 @@ st.set_page_config(
     layout="centered",
 )
 
+# ---------- PALETTE ----------
+NAVY = "#0B2A4A"      # main text, hero start
+BLUE = "#1D4ED8"      # single accent colour
+BLUE_DARK = "#1E40AF"  # hover
+MUTED = "#5B6B82"     # secondary text
+BORDER = "#C9D6EA"    # input / card borders
+BG = "#F3F6FB"        # page background
+WHITE = "#FFFFFF"
+
 # ---------- TEXT (English / Urdu) ----------
 TEXT = {
     "English": {
@@ -13,7 +22,7 @@ TEXT = {
         "subtitle": "Your AI-powered scam detection assistant",
         "intro_title": "Stay One Step Ahead of Scammers",
         "intro": "Analyze suspicious SMS, email and WhatsApp messages to spot possible online fraud.",
-        "lang_label": "🌐 Language",
+        "lang_label": "Language",
         "input_title": "📩 Check a Suspicious Message",
         "input_label": "Paste your message below",
         "placeholder": "Paste your suspicious SMS, email or WhatsApp message here...",
@@ -45,7 +54,7 @@ TEXT = {
         "subtitle": "آپ کا اے آئی پر مبنی دھوکہ دہی کی نشاندہی کا معاون",
         "intro_title": "دھوکہ بازوں سے ایک قدم آگے رہیں",
         "intro": "مشکوک ایس ایم ایس، ای میل اور واٹس ایپ پیغامات چیک کریں تاکہ آن لائن فراڈ کی نشاندہی ہو سکے۔",
-        "lang_label": "🌐 زبان",
+        "lang_label": "زبان",
         "input_title": "📩 مشکوک پیغام چیک کریں",
         "input_label": "اپنا پیغام یہاں پیسٹ کریں",
         "placeholder": "اپنا مشکوک ایس ایم ایس، ای میل یا واٹس ایپ پیغام یہاں پیسٹ کریں...",
@@ -90,12 +99,13 @@ def clear_message():
     st.session_state["result_state"] = "empty"
 
 
-# ---------- LANGUAGE (top, so the whole page can translate) ----------
+# ---------- LANGUAGE ----------
 lang = st.session_state.get("lang", "English")
 t = TEXT[lang]
 is_rtl = lang == "Urdu"
 direction = "rtl" if is_rtl else "ltr"
 align = "right" if is_rtl else "left"
+urdu_font = "font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.1;" if is_rtl else ""
 
 # ---------- CUSTOM DESIGN ----------
 st.markdown(
@@ -105,133 +115,193 @@ st.markdown(
 
 #MainMenu, footer, header {{ visibility: hidden; }}
 
+/* ===== Page (forced light, so dark-mode browsers look the same) ===== */
 .stApp {{
-    background: linear-gradient(180deg, #E3F3F0 0%, #F4F8FC 100%);
-    color: #0B2A4A;
+    background: {BG};
+    color: {NAVY};
 }}
-
 .block-container {{
     max-width: 760px;
     padding-top: 2rem;
     padding-bottom: 2rem;
 }}
 
+/* ===== All widget labels ===== */
+label, label p,
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] p {{
+    color: {NAVY} !important;
+    font-weight: 600;
+}}
+[data-testid="stCaptionContainer"], .stCaption {{
+    color: {MUTED} !important;
+}}
+
 .rtl-block {{
     direction: {direction};
     text-align: {align};
-    {"font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.1;" if is_rtl else ""}
+    {urdu_font}
 }}
 
+/* ===== Hero ===== */
 .hero {{
-    background: linear-gradient(135deg, #0B2A4A 0%, #0F4C5C 100%);
+    background: linear-gradient(135deg, {NAVY} 0%, {BLUE} 100%);
     border-radius: 18px;
     padding: 30px 20px 26px 20px;
     text-align: center;
     margin-bottom: 18px;
-    box-shadow: 0 8px 24px rgba(23, 36, 58, 0.18);
+    box-shadow: 0 8px 24px rgba(11, 42, 74, 0.20);
 }}
 .main-title {{
-    color: #FFFFFF;
+    color: {WHITE};
     font-size: 44px;
     font-weight: 800;
     margin: 0;
     {"font-family: 'Noto Nastaliq Urdu', serif; line-height: 1.9;" if is_rtl else ""}
 }}
 .subtitle {{
-    color: #BFE9E3;
+    color: #D6E4FF;
     font-size: 17px;
     margin-top: 6px;
     {"font-family: 'Noto Nastaliq Urdu', serif; line-height: 2;" if is_rtl else ""}
 }}
 
 .intro-title {{
-    color: #0B2A4A;
+    color: {NAVY};
     font-size: 24px;
     font-weight: 700;
     margin-bottom: 4px;
 }}
 .intro-text {{
-    color: #52627A;
+    color: {MUTED};
     font-size: 16px;
 }}
-
 .section-title {{
-    color: #0B2A4A;
+    color: {NAVY};
     font-size: 20px;
     font-weight: 700;
     margin: 6px 0;
 }}
 
-/* Buttons */
+/* ===== Language switch (pill buttons) ===== */
+div[role="radiogroup"] {{
+    gap: 8px;
+}}
+div[role="radiogroup"] label[data-baseweb="radio"] {{
+    background: {WHITE};
+    border: 1px solid {BORDER};
+    border-radius: 999px;
+    padding: 6px 20px;
+    margin: 0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}}
+/* hide the round radio indicator */
+div[role="radiogroup"] label[data-baseweb="radio"] > div:first-child {{
+    display: none;
+}}
+div[role="radiogroup"] label[data-baseweb="radio"] p {{
+    color: {NAVY} !important;
+    font-weight: 600;
+    margin: 0;
+}}
+div[role="radiogroup"] label[data-baseweb="radio"]:hover {{
+    border-color: {BLUE};
+}}
+div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) {{
+    background: {BLUE};
+    border-color: {BLUE};
+}}
+div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {{
+    color: {WHITE} !important;
+}}
+
+/* ===== Buttons ===== */
 .stButton > button {{
     border-radius: 10px;
     height: 48px;
     font-weight: 700;
-    border: 1px solid #0B2A4A;
     transition: all 0.15s ease;
 }}
 .stButton > button[kind="primary"],
 .stButton > button[data-testid="stBaseButton-primary"] {{
-    background-color: #0B2A4A;
-    color: #FFFFFF;
+    background-color: {BLUE};
+    border: 1px solid {BLUE};
+    color: {WHITE};
+}}
+.stButton > button[kind="primary"] p,
+.stButton > button[data-testid="stBaseButton-primary"] p {{
+    color: {WHITE} !important;
 }}
 .stButton > button[kind="primary"]:hover,
 .stButton > button[data-testid="stBaseButton-primary"]:hover {{
-    background-color: #0D9488;
-    border-color: #0D9488;
-    color: #FFFFFF;
+    background-color: {BLUE_DARK};
+    border-color: {BLUE_DARK};
 }}
 .stButton > button[kind="secondary"],
 .stButton > button[data-testid="stBaseButton-secondary"] {{
-    background-color: #FFFFFF;
-    color: #0B2A4A;
+    background-color: {WHITE};
+    border: 1px solid {BORDER};
+    color: {NAVY};
+}}
+.stButton > button[kind="secondary"] p,
+.stButton > button[data-testid="stBaseButton-secondary"] p {{
+    color: {NAVY} !important;
 }}
 .stButton > button[kind="secondary"]:hover,
 .stButton > button[data-testid="stBaseButton-secondary"]:hover {{
-    border-color: #0D9488;
-    color: #0D9488;
+    border-color: {BLUE};
+    background-color: #EEF3FF;
 }}
 
-/* Inputs */
+/* ===== Text area ===== */
+div[data-baseweb="textarea"],
+div[data-baseweb="base-input"] {{
+    background-color: {WHITE} !important;
+    border-radius: 12px !important;
+}}
+div[data-baseweb="textarea"] {{
+    border: 1px solid {BORDER} !important;
+}}
+div[data-baseweb="textarea"]:focus-within {{
+    border-color: {BLUE} !important;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}}
 .stTextArea textarea {{
-    background-color: #FFFFFF;
-    color: #0B2A4A;
-    border: 1px solid #B8C4D6;
-    border-radius: 12px;
+    background-color: {WHITE} !important;
+    color: {NAVY} !important;
+    -webkit-text-fill-color: {NAVY};
     direction: {direction};
     text-align: {align};
-    {"font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.2;" if is_rtl else ""}
+    {urdu_font}
 }}
-.stTextArea textarea:focus {{
-    border-color: #0D9488;
-    box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.20);
-}}
-div[data-baseweb="select"] > div {{
-    background-color: #FFFFFF;
-    border-radius: 10px;
+.stTextArea textarea::placeholder {{
+    color: #8A9AB3 !important;
+    -webkit-text-fill-color: #8A9AB3;
+    opacity: 1;
 }}
 
-/* Result card */
+/* ===== Result card ===== */
 .result-card {{
-    background-color: #FFFFFF;
+    background-color: {WHITE};
     padding: 22px;
     border-radius: 14px;
-    border: 1px solid #D3E4E8;
-    border-left: 6px solid #5EC4B8;
-    box-shadow: 0 2px 10px rgba(23, 36, 58, 0.05);
+    border: 1px solid {BORDER};
+    border-left: 6px solid #93B0E8;
+    box-shadow: 0 2px 10px rgba(11, 42, 74, 0.06);
     direction: {direction};
     text-align: {align};
     {"font-family: 'Noto Nastaliq Urdu', serif;" if is_rtl else ""}
 }}
-.result-card.pending {{ border-left-color: #0D9488; }}
-.result-card h3 {{ color: #0B2A4A; margin: 0 0 6px 0; }}
-.result-card p  {{ color: #52627A; margin: 0; {"line-height: 2;" if is_rtl else ""} }}
+.result-card.pending {{ border-left-color: {BLUE}; }}
+.result-card h3 {{ color: {NAVY}; margin: 0 0 6px 0; }}
+.result-card p  {{ color: {MUTED}; margin: 0; {"line-height: 2;" if is_rtl else ""} }}
 
-/* Tip cards */
+/* ===== Tip cards ===== */
 .tip-card {{
-    background: #FFFFFF;
-    border: 1px solid #D3E4E8;
-    border-top: 4px solid #0D9488;
+    background: {WHITE};
+    border: 1px solid {BORDER};
+    border-top: 4px solid {BLUE};
     border-radius: 14px;
     padding: 16px;
     height: 100%;
@@ -240,12 +310,13 @@ div[data-baseweb="select"] > div {{
     {"font-family: 'Noto Nastaliq Urdu', serif;" if is_rtl else ""}
 }}
 .tip-icon  {{ font-size: 26px; }}
-.tip-title {{ color: #0B2A4A; font-weight: 700; margin: 6px 0 4px 0; font-size: 15px; }}
-.tip-text  {{ color: #52627A; font-size: 13px; {"line-height: 2;" if is_rtl else ""} }}
+.tip-title {{ color: {NAVY}; font-weight: 700; margin: 6px 0 4px 0; font-size: 15px; }}
+.tip-text  {{ color: {MUTED}; font-size: 13px; {"line-height: 2;" if is_rtl else ""} }}
 
+/* ===== Privacy note ===== */
 .privacy-note {{
-    background: #FFF8E6;
-    border: 1px solid #F3DFA2;
+    background: #FFF7E0;
+    border: 1px solid #F0DB9A;
     color: #6B5300;
     border-radius: 10px;
     padding: 10px 14px;
@@ -255,9 +326,11 @@ div[data-baseweb="select"] > div {{
     {"font-family: 'Noto Nastaliq Urdu', serif; line-height: 2;" if is_rtl else ""}
 }}
 
+hr {{ border-color: {BORDER} !important; }}
+
 .footer {{
     text-align: center;
-    color: #52627A;
+    color: {MUTED};
     font-size: 13px;
 }}
 </style>
@@ -277,11 +350,13 @@ st.markdown(
 )
 
 # ---------- LANGUAGE SELECTION ----------
-st.selectbox(
+st.radio(
     t["lang_label"],
     ["English", "Urdu"],
     key="lang",
-    format_func=lambda x: "English" if x == "English" else "اردو (Urdu)",
+    horizontal=True,
+    label_visibility="collapsed",
+    format_func=lambda x: "English" if x == "English" else "اردو",
 )
 
 # ---------- INTRODUCTION ----------
@@ -393,6 +468,14 @@ st.markdown(
     f'<div class="footer">{t["footer"]}</div>',
     unsafe_allow_html=True,
 )
+
+
+
+
+
+
+
+
 
 
 
