@@ -39,6 +39,17 @@ TEXT = {
         "result_empty": "Paste a message and press “Check Message”. Your result will appear here.",
         "result_pending_title": "Analysis Pending",
         "result_pending": "The scam detection engine will be integrated in the next development stage.",
+        "verdict_title": "Quick Verdict",
+        "report_title": "📄 Analysis Report",
+        "risk_label": "Risk Level",
+        "confidence_label": "Confidence",
+        "reasons_label": "Why it was flagged",
+        "verdict_scam": "🚨 Likely a Scam",
+        "verdict_suspicious": "⚠️ Suspicious Message",
+        "verdict_safe": "✅ Looks Safe",
+        "verdict_pending": "⏳ Waiting for AI engine...",
+        "risk_pending": "Pending",
+        "reasons_pending": "Detailed reasons will appear here once the AI engine is connected.",
         "warn_empty": "Please enter a message first.",
         "tips_title": "Quick safety tips",
         "tips": [
@@ -71,6 +82,17 @@ TEXT = {
         "result_empty": "پیغام پیسٹ کریں اور “پیغام چیک کریں” دبائیں۔ نتیجہ یہاں ظاہر ہوگا۔",
         "result_pending_title": "تجزیہ زیرِ التوا",
         "result_pending": "فراڈ کی نشاندہی کا نظام اگلے مرحلے میں شامل کیا جائے گا۔",
+        "verdict_title": "فوری نتیجہ",
+        "report_title": "📄 تجزیاتی رپورٹ",
+        "risk_label": "خطرے کی سطح",
+        "confidence_label": "یقین کی شرح",
+        "reasons_label": "مشکوک ہونے کی وجوہات",
+        "verdict_scam": "🚨 غالباً دھوکہ ہے",
+        "verdict_suspicious": "⚠️ مشکوک پیغام",
+        "verdict_safe": "✅ محفوظ لگتا ہے",
+        "verdict_pending": "⏳ اے آئی انجن کا انتظار ہے...",
+        "risk_pending": "زیرِ التوا",
+        "reasons_pending": "اے آئی انجن منسلک ہونے کے بعد تفصیلی وجوہات یہاں ظاہر ہوں گی۔",
         "warn_empty": "براہِ کرم پہلے کوئی پیغام درج کریں۔",
         "tips_title": "حفاظتی مشورے",
         "tips": [
@@ -85,7 +107,17 @@ TEXT = {
 
 # ---------- SESSION STATE ----------
 st.session_state.setdefault("message", "")
-st.session_state.setdefault("result_state", "empty")  # empty | pending
+st.session_state.setdefault("result_state", "empty")  # "empty" | "done"
+st.session_state.setdefault(
+    "analysis",
+    {
+        "verdict": "pending",     # "scam" | "suspicious" | "safe" | "pending"
+        "summary": "",            # 1-line plain-language advice
+        "risk_level": "Pending",  # "High" | "Medium" | "Low" | "Pending"
+        "confidence": 0,          # 0 to 100
+        "reasons": [],            # list of short strings
+    },
+)
 
 
 def load_example():
@@ -97,6 +129,13 @@ def load_example():
 def clear_message():
     st.session_state["message"] = ""
     st.session_state["result_state"] = "empty"
+    st.session_state["analysis"] = {
+        "verdict": "pending",
+        "summary": "",
+        "risk_level": "Pending",
+        "confidence": 0,
+        "reasons": [],
+    }
 
 
 # ---------- LANGUAGE ----------
@@ -105,6 +144,7 @@ t = TEXT[lang]
 is_rtl = lang == "Urdu"
 direction = "rtl" if is_rtl else "ltr"
 align = "right" if is_rtl else "left"
+border_side = "right" if is_rtl else "left"
 urdu_font = "font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.1;" if is_rtl else ""
 
 # ---------- CUSTOM DESIGN ----------
@@ -116,7 +156,6 @@ st.markdown(
 #MainMenu, footer {{ visibility: hidden; }}
 header[data-testid="stHeader"] {{ background: transparent; }}
 
-/* ===== Page (forced light, so dark-mode browsers look the same) ===== */
 .stApp {{
     background: {BG};
     color: {NAVY};
@@ -127,12 +166,13 @@ header[data-testid="stHeader"] {{ background: transparent; }}
     padding-bottom: 2rem;
 }}
 
-/* ===== All widget labels ===== */
 label, label p,
 [data-testid="stWidgetLabel"],
 [data-testid="stWidgetLabel"] p {{
     color: {NAVY} !important;
     font-weight: 600;
+    direction: {direction};
+    text-align: {align};
 }}
 [data-testid="stCaptionContainer"], .stCaption {{
     color: {MUTED} !important;
@@ -144,7 +184,6 @@ label, label p,
     {urdu_font}
 }}
 
-/* ===== Hero ===== */
 .hero {{
     background: linear-gradient(135deg, {NAVY} 0%, #1B4B82 100%);
     border-radius: 18px;
@@ -184,7 +223,6 @@ label, label p,
     margin: 6px 0;
 }}
 
-/* ===== Language switch (pill buttons) ===== */
 div[role="radiogroup"] {{
     gap: 8px;
 }}
@@ -197,7 +235,6 @@ div[role="radiogroup"] label[data-baseweb="radio"] {{
     cursor: pointer;
     transition: all 0.15s ease;
 }}
-/* hide the round radio indicator */
 div[role="radiogroup"] label[data-baseweb="radio"] > div:first-child {{
     display: none;
 }}
@@ -217,7 +254,6 @@ div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {{
     color: {WHITE} !important;
 }}
 
-/* ===== Buttons ===== */
 .stButton > button {{
     border-radius: 10px;
     height: 48px;
@@ -255,7 +291,6 @@ div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {{
     background-color: #EEF3FF;
 }}
 
-/* ===== Text area ===== */
 div[data-baseweb="textarea"],
 div[data-baseweb="base-input"] {{
     background-color: {WHITE} !important;
@@ -282,23 +317,22 @@ div[data-baseweb="textarea"]:focus-within {{
     opacity: 1;
 }}
 
-/* ===== Result card ===== */
 .result-card {{
     background-color: {WHITE};
     padding: 22px;
     border-radius: 14px;
     border: 1px solid {BORDER};
-    border-left: 6px solid #8FA6C4;
+    border-{border_side}: 6px solid #8FA6C4;
     box-shadow: 0 2px 10px rgba(11, 42, 74, 0.06);
     direction: {direction};
     text-align: {align};
     {"font-family: 'Noto Nastaliq Urdu', serif;" if is_rtl else ""}
 }}
-.result-card.pending {{ border-left-color: {BLUE}; }}
 .result-card h3 {{ color: {NAVY}; margin: 0 0 6px 0; }}
 .result-card p  {{ color: {MUTED}; margin: 0; {"line-height: 2;" if is_rtl else ""} }}
+.result-card ul {{ color: {NAVY}; margin: 8px 0 0 0; padding-{border_side}: 20px; }}
+.result-card li {{ margin-bottom: 4px; {"line-height: 2;" if is_rtl else ""} }}
 
-/* ===== Tip cards ===== */
 .tip-card {{
     background: {WHITE};
     border: 1px solid {BORDER};
@@ -314,7 +348,6 @@ div[data-baseweb="textarea"]:focus-within {{
 .tip-title {{ color: {NAVY}; font-weight: 700; margin: 6px 0 4px 0; font-size: 15px; }}
 .tip-text  {{ color: {MUTED}; font-size: 13px; {"line-height: 2;" if is_rtl else ""} }}
 
-/* ===== Privacy note ===== */
 .privacy-note {{
     background: #FFF7E0;
     border: 1px solid #F0DB9A;
@@ -408,28 +441,97 @@ with col_clear:
 
 if check_clicked:
     if message.strip():
-        st.session_state["result_state"] = "pending"
+        st.session_state["result_state"] = "done"
+
+        # =====================================================================
+        # === AI INTEGRATION HOOK (For teammate to replace at midnight) ===
+        # Call your AI function here using `message` and `lang`, then assign
+        # the returned dictionary to `st.session_state["analysis"]`:
+        #
+        #   st.session_state["analysis"] = {
+        #       "verdict": "scam",         # "scam" | "suspicious" | "safe"
+        #       "summary": "1-line advice for everyday users.",
+        #       "risk_level": "High",      # "High" | "Medium" | "Low"
+        #       "confidence": 92,          # integer 0-100
+        #       "reasons": [
+        #           "Reason 1",
+        #           "Reason 2",
+        #       ],
+        #   }
+        # =====================================================================
+        st.session_state["analysis"] = {
+            "verdict": "pending",
+            "summary": "",
+            "risk_level": "Pending",
+            "confidence": 0,
+            "reasons": [],
+        }
     else:
         st.session_state["result_state"] = "empty"
         st.warning(t["warn_empty"])
 
-# ---------- RESULT AREA (always visible) ----------
+# ---------- RESULT AREA (Quick Verdict + Analysis Report) ----------
 st.write("")
 st.markdown(
     f'<div class="section-title rtl-block">{t["result_title"]}</div>',
     unsafe_allow_html=True,
 )
 
-if st.session_state["result_state"] == "pending":
+if st.session_state["result_state"] == "done":
+    data = st.session_state["analysis"]
+
+    verdict_map = {
+        "scam": (t["verdict_scam"], "#C0392B", "#FDEDEC"),
+        "suspicious": (t["verdict_suspicious"], "#D97706", "#FFF7E0"),
+        "safe": (t["verdict_safe"], "#1E7E34", "#EAFAF1"),
+        "pending": (t["verdict_pending"], BLUE, WHITE),
+    }
+    v_label, v_color, v_bg = verdict_map.get(data["verdict"], verdict_map["pending"])
+    summary_text = data["summary"] or t["result_pending"]
+
+    # 1. Quick Verdict (Top Banner)
     st.markdown(
         f"""
-<div class="result-card pending">
-    <h3>{t['result_pending_title']}</h3>
-    <p>{t['result_pending']}</p>
+<div class="result-card" style="background:{v_bg}; border-{border_side}: 8px solid {v_color}; margin-bottom: 14px;">
+    <div style="font-size:13px; color:{MUTED}; font-weight:600; margin-bottom:4px;">{t['verdict_title']}</div>
+    <h3 style="color:{v_color}; font-size:24px; margin:0 0 6px 0;">{v_label}</h3>
+    <p style="color:{NAVY}; font-size:15px;">{summary_text}</p>
 </div>
 """,
         unsafe_allow_html=True,
     )
+
+    # 2. Analysis Report (Detailed Breakdown)
+    st.markdown(
+        f'<div class="section-title rtl-block" style="font-size:17px;">{t["report_title"]}</div>',
+        unsafe_allow_html=True,
+    )
+    m_col1, m_col2 = st.columns(2)
+    with m_col1:
+        st.metric(
+            t["risk_label"],
+            data["risk_level"] if data["risk_level"] != "Pending" else t["risk_pending"],
+        )
+    with m_col2:
+        st.metric(
+            t["confidence_label"],
+            f"{data['confidence']}%" if data["confidence"] else "—",
+        )
+
+    if data["confidence"]:
+        st.progress(data["confidence"] / 100)
+
+    if data["reasons"]:
+        reasons_html = "".join(f"<li>{r}</li>" for r in data["reasons"])
+        st.markdown(
+            f'<div class="result-card"><strong>{t["reasons_label"]}</strong><ul>{reasons_html}</ul></div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            f'<div class="result-card"><p>{t["reasons_pending"]}</p></div>',
+            unsafe_allow_html=True,
+        )
 else:
     st.markdown(
         f"""
@@ -469,14 +571,19 @@ st.markdown(
     f'<div class="footer">{t["footer"]}</div>',
     unsafe_allow_html=True,
 )
+
+
+        
+ 
+  
    
 
 
 
- 
 
 
-  
+
+
 
 
 
