@@ -8,8 +8,8 @@ st.set_page_config(
 
 # ---------- PALETTE ----------
 NAVY = "#0B2A4A"      # main text, hero start
-BLUE = "#1D4ED8"      # single accent colour
-BLUE_DARK = "#1E40AF"  # hover
+BLUE = "#0B2A4A"      # single accent colour (navy blue)
+BLUE_DARK = "#163E6E"  # hover (slightly lighter navy)
 MUTED = "#5B6B82"     # secondary text
 BORDER = "#C9D6EA"    # input / card borders
 BG = "#F3F6FB"        # page background
@@ -145,7 +145,7 @@ label, label p,
 
 /* ===== Hero ===== */
 .hero {{
-    background: linear-gradient(135deg, {NAVY} 0%, {BLUE} 100%);
+    background: linear-gradient(135deg, {NAVY} 0%, #1B4B82 100%);
     border-radius: 18px;
     padding: 30px 20px 26px 20px;
     text-align: center;
@@ -265,7 +265,7 @@ div[data-baseweb="textarea"] {{
 }}
 div[data-baseweb="textarea"]:focus-within {{
     border-color: {BLUE} !important;
-    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    box-shadow: 0 0 0 3px rgba(11, 42, 74, 0.18);
 }}
 .stTextArea textarea {{
     background-color: {WHITE} !important;
@@ -287,7 +287,7 @@ div[data-baseweb="textarea"]:focus-within {{
     padding: 22px;
     border-radius: 14px;
     border: 1px solid {BORDER};
-    border-left: 6px solid #93B0E8;
+    border-left: 6px solid #8FA6C4;
     box-shadow: 0 2px 10px rgba(11, 42, 74, 0.06);
     direction: {direction};
     text-align: {align};
@@ -468,6 +468,11 @@ st.markdown(
     f'<div class="footer">{t["footer"]}</div>',
     unsafe_allow_html=True,
 )
+      
+
+
+ 
+
 
 
 
